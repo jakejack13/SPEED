@@ -10,8 +10,8 @@ group = 'edu.cornell'
 version = '0.0.1-SNAPSHOT'
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 repositories {
@@ -25,7 +25,7 @@ dependencies {
     testCompileOnly 'org.projectlombok:lombok:1.18.48'
     testAnnotationProcessor 'org.projectlombok:lombok:1.18.48'
 
-    implementation 'org.eclipse.jgit:org.eclipse.jgit:7.8.1.202611041320-r'
+    implementation 'org.eclipse.jgit:org.eclipse.jgit:8.0.0.202612020050-r'
     implementation 'org.slf4j:slf4j-api:2.0.20'
     implementation 'org.slf4j:slf4j-simple:2.0.20'
 
@@ -56,7 +56,7 @@ test {
 }
 
 spotbugs {
-    toolVersion = '4.8.3'
+    toolVersion = '4.10.5'
     excludeFilter = file('spotbugs-filter.xml')
 }
 
