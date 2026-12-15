@@ -10,8 +10,8 @@ group = 'edu.cornell'
 version = '0.0.1-SNAPSHOT'
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 repositories {
@@ -54,7 +54,7 @@ test {
 }
 
 spotbugs {
-    toolVersion = '4.8.3'
+    toolVersion = '4.10.5'
     excludeFilter = file('spotbugs-filter.xml')
 }
 
