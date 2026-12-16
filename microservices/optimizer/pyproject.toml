@@ -30,8 +30,6 @@ target-version = "py312"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "PL", "S"]
-# Line length is enforced by the formatter; docstrings may run longer
-ignore = ["E501"]
 
 [tool.ruff.lint.per-file-ignores]
 # Package __init__ files re-export via star imports

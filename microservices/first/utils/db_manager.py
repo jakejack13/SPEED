@@ -105,8 +105,8 @@ class DBManager:
         param repo_name: The name of the repository for the deployment.
         param repo_branch: The branch of the repository for the deployment.
         """
-        sql = """INSERT INTO deployments(leader_ID, repo_name, repo_branch) VALUES(%s,%s,%s)
-        RETURNING id"""
+        sql = """INSERT INTO deployments(leader_ID, repo_name, repo_branch)
+        VALUES(%s,%s,%s) RETURNING id"""
         with self._get_db().cursor() as c:
             c.execute(sql, ("Unassigned", repo_name, repo_branch))
             id_tuple = c.fetchone()
