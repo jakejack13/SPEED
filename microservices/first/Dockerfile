@@ -6,7 +6,8 @@ RUN apt update \
  && DEBIAN_FRONTEND=noninteractive \
     apt install --assume-yes --no-install-recommends \
       docker-compose \
-      docker.io
+      docker.io \
+      libatomic1
 
 COPY --from=ghcr.io/astral-sh/uv:0.11.32 /uv /usr/local/bin/uv
 

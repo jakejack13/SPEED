@@ -2,6 +2,13 @@
 
 FROM python:3.15.3-slim
 
+# libatomic1 is required by the Node runtime that Pyright downloads
+RUN apt-get update \
+ && DEBIAN_FRONTEND=noninteractive \
+    apt-get install --assume-yes --no-install-recommends \
+      libatomic1 \
+ && rm -rf /var/lib/apt/lists/*
+
 COPY --from=ghcr.io/astral-sh/uv:0.11.32 /uv /usr/local/bin/uv
 
 WORKDIR /app
