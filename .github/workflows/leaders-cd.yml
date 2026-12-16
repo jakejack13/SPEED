@@ -20,6 +20,6 @@ jobs:
           run: echo ${{ secrets.GITHUB_TOKEN }} | docker login ghcr.io -u jakejack13 --password-stdin
         - uses: actions/checkout@v7
         - name: Build
-          run: cd workers && docker build -t ghcr.io/jakejack13/speed-leaders:latest .
+          run: cd leaders && docker build -t ghcr.io/jakejack13/speed-leaders:latest .
         - name: Deploy
           run: docker push ghcr.io/jakejack13/speed-leaders:latest
