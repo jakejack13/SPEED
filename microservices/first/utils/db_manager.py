@@ -17,13 +17,11 @@ result: TEXT, one test result object.
 import json
 import os
 
-from flask import g
 import psycopg
+from flask import g
 from psycopg.rows import TupleRow
 
 from . import deployment_status
-
-# pylint: disable=no-member
 
 DEPLOYMENT_FIELDS = ["leader_ID", "repo_name", "repo_branch", "status"]
 RESULTS_FIELDS = ["deployment_ID", "result"]
@@ -107,8 +105,8 @@ class DBManager:
         param repo_name: The name of the repository for the deployment.
         param repo_branch: The branch of the repository for the deployment.
         """
-        sql = """INSERT INTO deployments(leader_ID, repo_name, repo_branch) VALUES(%s,%s,%s)
-        RETURNING id"""
+        sql = """INSERT INTO deployments(leader_ID, repo_name, repo_branch)
+        VALUES(%s,%s,%s) RETURNING id"""
         with self._get_db().cursor() as c:
             c.execute(sql, ("Unassigned", repo_name, repo_branch))
             id_tuple = c.fetchone()
@@ -141,7 +139,8 @@ class DBManager:
             the new values for those columns.
         """
         parameters = [f"{key} = %s" for key in DEPLOYMENT_FIELDS]
-        sql = f"UPDATE deployments SET {', '.join(parameters)} WHERE id = %s"
+        # Column names come from the DEPLOYMENT_FIELDS constant, never from user input
+        sql = f"UPDATE deployments SET {', '.join(parameters)} WHERE id = %s"  # noqa: S608
         values = list(updates[key] for key in DEPLOYMENT_FIELDS if key in updates) + [
             str(deployment_id)
         ]
@@ -165,5 +164,5 @@ class DBManager:
             row = c.fetchone()
             if row:
                 columns = ["id", "leader_ID", "repo_name", "repo_branch", "status"]
-                return dict(zip(columns, row))
+                return dict(zip(columns, row, strict=False))
         return None

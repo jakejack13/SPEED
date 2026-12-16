@@ -2,13 +2,13 @@
 
 from datetime import datetime
 from typing import Any
+
 from pymongo import MongoClient
 
 # Number of execution times to keep track of for each test class
 NUM_ENTRIES: int = 20
 
 
-# pylint: disable=too-few-public-methods
 class DBManager:
     """Class for managing optDB"""
 

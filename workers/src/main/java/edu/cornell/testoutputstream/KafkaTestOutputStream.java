@@ -87,14 +87,24 @@ class KafkaTestOutputStream implements TestOutputStream {
             int elapsedTime) {
         LOGGER.info("{}:{}", testName, result);
         LOGGER.debug("Sent");
-        producer.send(new ProducerRecord<>(topicName,
+        send(new ProducerRecord<>(topicName,
                     testName, new TestResultsRecord(result.toString(), elapsedTime)));
     }
 
     @Override
     public void done() {
-        producer.send(new ProducerRecord<>(topicName,
+        send(new ProducerRecord<>(topicName,
                 topicName, new TestResultsRecord("DONE", 0)));
+    }
+
+    // The callback reports failures, so the returned Future is intentionally not awaited.
+    @SuppressWarnings("FutureReturnValueIgnored")
+    private void send(ProducerRecord<String, TestResultsRecord> record) {
+        producer.send(record, (metadata, exception) -> {
+            if (exception != null) {
+                LOGGER.error("Failed to send record to {}", topicName, exception);
+            }
+        });
     }
 
     @Override

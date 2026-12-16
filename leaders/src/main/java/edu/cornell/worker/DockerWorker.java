@@ -125,7 +125,7 @@ public class DockerWorker implements Worker {
      * A callback to the Docker wait command.
      * @param <T> the type of objects returned by this callback
      */
-    private class WaitCallback<T> implements ResultCallback<T> {
+    private final class WaitCallback<T> implements ResultCallback<T> {
 
         @Override
         public void onStart(Closeable closeable) {

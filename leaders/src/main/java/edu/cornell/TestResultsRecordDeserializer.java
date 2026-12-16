@@ -2,6 +2,7 @@ package edu.cornell;
 
 import lombok.NoArgsConstructor;
 import org.apache.kafka.common.serialization.Deserializer;
+import org.jspecify.annotations.Nullable;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
@@ -30,7 +31,7 @@ public class TestResultsRecordDeserializer implements Deserializer<TestResultsRe
      * @return The deserialized TestResultsRecord object, or null if the data is null.
      */
     @Override
-    public TestResultsRecord deserialize(String topic, byte[] data) {
+    public @Nullable TestResultsRecord deserialize(String topic, byte[] data) {
         if (data == null) {
             return null;
         }

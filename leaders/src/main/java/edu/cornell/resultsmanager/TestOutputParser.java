@@ -3,7 +3,7 @@ package edu.cornell.resultsmanager;
 import com.google.gson.Gson;
 import com.google.gson.JsonObject;
 import lombok.NoArgsConstructor;
-import java.util.LinkedList;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -15,7 +15,7 @@ public class TestOutputParser {
     /**
      * List to store test result records.
      */
-    private final List<ParsedResultRecord> results = new LinkedList<>();
+    private final List<ParsedResultRecord> results = new ArrayList<>();
 
     /**
      * Appends a test result to the list of results.

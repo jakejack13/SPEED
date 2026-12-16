@@ -16,4 +16,13 @@ public class ConfigSyntaxException extends Exception {
     public ConfigSyntaxException(String message) {
         super(message);
     }
+
+    /**
+     * Creates a new ConfigSyntaxException with an underlying cause.
+     * @param message the message of the exception
+     * @param cause the cause of the exception
+     */
+    public ConfigSyntaxException(String message, Throwable cause) {
+        super(message, cause);
+    }
 }

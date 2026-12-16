@@ -33,7 +33,7 @@ public final class RepositoryFactory {
         } catch (IOException e) {
             LOGGER.error("Unable to make cloning directory", e);
             System.exit(1);
-            return null; // Unreachable statement
+            throw new IllegalStateException("Unreachable: System.exit did not terminate", e);
         }
     }
 
@@ -48,7 +48,7 @@ public final class RepositoryFactory {
     public static @NonNull Repository fromGitRepo(@NonNull String url, @NonNull String branch)
             throws RepositoryCloneException, IOException {
         try {
-            String[] split = url.split("/");
+            String[] split = url.split("/", 0);
             String name = split[split.length - 1].replaceFirst("\\.git$", "");
             File topDir = new File(WORKSPACE, name);
             Git.cloneRepository()

@@ -55,7 +55,7 @@ public abstract class TestConsumer {
      * @param serializedValue the value in the Kafka message
      */
     public void processTestOutput(String serializedKey, String serializedValue) {
-        if (serializedValue.equals(DONE)) {
+        if (DONE.equals(serializedValue)) {
             workersSoFar.add(serializedKey);
             return;
         }

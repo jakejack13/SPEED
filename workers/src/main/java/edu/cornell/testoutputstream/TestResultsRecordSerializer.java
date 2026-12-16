@@ -2,6 +2,7 @@ package edu.cornell.testoutputstream;
 
 import lombok.NoArgsConstructor;
 import org.apache.kafka.common.serialization.Serializer;
+import org.jspecify.annotations.Nullable;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 
@@ -29,8 +30,10 @@ public class TestResultsRecordSerializer implements Serializer<TestResultsRecord
      * @param data  The byte array representing the serialized TestResultsRecord object.
      * @return The deserialized TestResultsRecord object.
      */
+    // Kafka's Serializer contract maps null to null
+    @SuppressWarnings("PMD.ReturnEmptyCollectionRatherThanNull")
     @Override
-    public byte[] serialize(String topic, TestResultsRecord data) {
+    public byte @Nullable [] serialize(String topic, @Nullable TestResultsRecord data) {
         if (data == null) {
             return null;
         }

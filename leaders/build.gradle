@@ -1,9 +1,12 @@
+import net.ltgt.gradle.errorprone.CheckSeverity
+
 plugins {
     id 'java'
     id 'org.springframework.boot' version '4.2.0'
     id 'application'
-    id 'com.github.spotbugs' version '6.5.15'
     id 'checkstyle'
+    id 'pmd'
+    id 'net.ltgt.errorprone' version '5.2.0'
 }
 
 group = 'edu.cornell'
@@ -19,6 +22,11 @@ repositories {
 }
 
 dependencies {
+    errorprone 'com.google.errorprone:error_prone_core:2.54.0'
+    errorprone 'com.uber.nullaway:nullaway:0.14.4'
+    compileOnly 'org.jspecify:jspecify:1.0.1'
+    testCompileOnly 'org.jspecify:jspecify:1.0.1'
+
     compileOnly 'org.projectlombok:lombok:1.18.48'
     annotationProcessor 'org.projectlombok:lombok:1.18.48'
 
@@ -45,6 +53,16 @@ compileJava {
     options.compilerArgs << '-Xlint:all' << "-Werror"
 }
 
+tasks.withType(JavaCompile).configureEach {
+    options.errorprone {
+        disableWarningsInGeneratedCode = true
+        // crashes on Lombok-modified ASTs (google/error-prone: Lombok source positions)
+        disable('StringConcatToTextBlock')
+        check('NullAway', CheckSeverity.ERROR)
+        option('NullAway:AnnotatedPackages', 'edu.cornell')
+    }
+}
+
 application {
     mainClass = 'edu.cornell.Main'
 }
@@ -53,9 +71,11 @@ test {
     useJUnitPlatform()
 }
 
-spotbugs {
-    toolVersion = '4.10.5'
-    excludeFilter = file('spotbugs-filter.xml')
+pmd {
+    toolVersion = '7.30.0'
+    ruleSets = []
+    ruleSetFiles = files('pmd.xml')
+    consoleOutput = true
 }
 
 checkstyle {

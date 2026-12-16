@@ -3,12 +3,11 @@ in the documentation at `first_api_doc.md`"""
 
 import subprocess
 
-from flask import Flask, request, jsonify, Response, g
-
+from flask import Flask, Response, g, jsonify, request
 from psycopg import OperationalError
 
-from utils import DBManager
 import utils
+from utils import DBManager
 
 app = Flask(__name__)
 

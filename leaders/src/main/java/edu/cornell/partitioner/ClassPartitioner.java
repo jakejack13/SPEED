@@ -4,6 +4,8 @@ import com.google.gson.Gson;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import edu.cornell.Main;
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import java.io.IOException;
 import java.net.URI;
@@ -21,6 +23,7 @@ import java.util.Set;
  * a list of test classes and configuration data pulled from environment variables.
  */
 @Slf4j
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class ClassPartitioner {
 
     /**
@@ -40,8 +43,6 @@ public class ClassPartitioner {
                                                      List<String> testsList,
                                                      int numWorkers)
             throws IOException, InterruptedException {
-        // Create HttpClient
-        HttpClient client = HttpClient.newHttpClient();
         Gson gson = new Gson();
 
         // Build JSON body using GSON
@@ -76,8 +77,10 @@ public class ClassPartitioner {
                 .build();
 
         // Send HttpRequest and receive HttpResponse
-        HttpResponse<String> response = client.send(request,
-                HttpResponse.BodyHandlers.ofString());
+        HttpResponse<String> response;
+        try (HttpClient client = HttpClient.newHttpClient()) {
+            response = client.send(request, HttpResponse.BodyHandlers.ofString());
+        }
 
         // Status Code Check
         if (response.statusCode() != 200) {

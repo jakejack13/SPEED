@@ -60,7 +60,7 @@ public class JUnitContextClassLoader extends ClassLoader {
         for (URL url : urls) {
             String fileName = url.getFile();
 
-            if (!(new File(fileName).isFile()) && !fileName.isEmpty()) {
+            if (!new File(fileName).isFile() && !fileName.isEmpty()) {
                 continue; 
             }
 
@@ -83,7 +83,7 @@ public class JUnitContextClassLoader extends ClassLoader {
                         break;
                     }
                 }
-            } catch (ClassNotFoundException e) {
+            } catch (ClassNotFoundException ignored) {
                 // Ignore
             }
         }

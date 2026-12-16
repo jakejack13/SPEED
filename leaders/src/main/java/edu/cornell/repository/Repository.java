@@ -7,6 +7,7 @@ import lombok.extern.slf4j.Slf4j;
 import java.io.File;
 import java.io.IOException;
 import java.util.List;
+import java.util.Locale;
 import java.util.Set;
 
 /**
@@ -70,7 +71,7 @@ public abstract class Repository {
             try {
                 ProcessBuilder builder = new ProcessBuilder().inheritIO();
                 builder.directory(rootDir);
-                if (System.getProperty("os.name").toLowerCase().startsWith("windows")) {
+                if (System.getProperty("os.name").toLowerCase(Locale.ROOT).startsWith("windows")) {
                     builder.command("cmd.exe", "/c", command);
                 } else {
                     builder.command("sh", "-c", command);

@@ -4,6 +4,7 @@ Enum representing different partition methods.
 
 from enum import Enum
 from functools import partial
+
 from .even_subset_split import even_split
 
 

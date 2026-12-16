@@ -1,12 +1,14 @@
 package edu.cornell.repository;
 
 import lombok.NonNull;
+import org.jspecify.annotations.Nullable;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.EnumMap;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Parses the config file of the repository.
@@ -58,15 +60,15 @@ public final class ConfigParser {
             if (line.endsWith("::") && !line.startsWith("::")) {
                 String categoryName = line.substring(0, line.length() - 2);
                 try {
-                    currentCategory = Category.valueOf(categoryName.trim().toUpperCase()
+                    currentCategory = Category.valueOf(categoryName.trim().toUpperCase(Locale.ROOT)
                         .replace(" ", "_"));
                     currentItems = new ArrayList<>();
                     categoryOpen = true;
                 } catch (IllegalArgumentException e) {
                     throw new ConfigSyntaxException("Invalid category name: " + 
-                        categoryName.trim());
+                        categoryName.trim(), e);
                 }
-            } else if (line.trim().equals("::")) {
+            } else if ("::".equals(line.trim())) {
                 if (!categoryOpen) {
                     throw new ConfigSyntaxException("Category end marker :: found without a " +
                         "matching start marker.");
@@ -100,7 +102,7 @@ public final class ConfigParser {
      * @param categoryType The type of category to get the information of.
      * @return A List of the category values as strings or null if category doesn't exist.
      */
-    public List<String> getConfigMapCategory(Category categoryType) {
+    public @Nullable List<String> getConfigMapCategory(Category categoryType) {
         return configMap.get(categoryType);
     }
 

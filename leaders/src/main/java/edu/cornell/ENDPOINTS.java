@@ -1,5 +1,8 @@
 package edu.cornell;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 /**
  * This class contains constants for the various API endpoints used within the application.
  * It provides a central location to manage URLs, making changes easier and the code cleaner.
@@ -11,6 +14,7 @@ package edu.cornell;
  * </pre>
  * </p>
  */
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class ENDPOINTS {
 
     /**

@@ -1,5 +1,6 @@
 package edu.cornell.repository;
 
+import org.jspecify.annotations.Nullable;
 import java.io.Serial;
 
 /**
@@ -14,7 +15,7 @@ public class RepositoryCloneException extends Exception {
      * @param message the message of the exception
      * @param backtrace the backtrace of the exception
      */
-    public RepositoryCloneException(String message, Throwable backtrace) {
+    public RepositoryCloneException(String message, @Nullable Throwable backtrace) {
         super(message, backtrace);
     }
 }

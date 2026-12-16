@@ -39,10 +39,10 @@ public class JUnitClassFinder extends ClassLoader {
 
         Set<String> classes = new HashSet<>();
 
-        for (URL url : result.urlArray()) {
+        for (URL url : result.urls()) {
             String fileName = url.getFile();
 
-            if (!(new File(fileName).isFile()) && !fileName.isEmpty()) {
+            if (!new File(fileName).isFile() && !fileName.isEmpty()) {
                 continue; 
             }
 
@@ -66,7 +66,7 @@ public class JUnitClassFinder extends ClassLoader {
                     }
                 }
             } catch (ClassNotFoundException ignored) {
-
+                // Not a loadable class (e.g. a jar or resource); skip it
             }
         }
         return classes;
@@ -99,15 +99,15 @@ public class JUnitClassFinder extends ClassLoader {
         // Create a new class loader with the specified URLs
         ClassLoader customClassLoader = new URLClassLoader(urlArray, Thread.currentThread()
             .getContextClassLoader());
-        return new ClassLoadingResult(urlArray, customClassLoader);
+        return new ClassLoadingResult(List.copyOf(urls), customClassLoader);
     }
 
     /**
      * The representation of a result of loading a class.
-     * @param urlArray the url of the class
+     * @param urls the urls of the class files and jars
      * @param customClassLoader the class loader used
      */
-    private record ClassLoadingResult(URL[] urlArray, ClassLoader customClassLoader) {
+    private record ClassLoadingResult(List<URL> urls, ClassLoader customClassLoader) {
     }
 
     // Finds all files in the subdirectories of the given directory. 

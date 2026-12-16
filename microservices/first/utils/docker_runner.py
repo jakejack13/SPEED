@@ -7,7 +7,8 @@ def run_docker_container(
     repo: str, branch: str, num_workers: int, img_url: str, deployment_id: int
 ) -> str:
     """
-    Run a Docker Leader container with specified parameters and capture the docker leader ID.
+    Run a Docker Leader container with specified parameters and capture the
+    docker leader ID.
 
     Args:
         repo (str): The URL of the repository containing the application code.
@@ -30,7 +31,8 @@ def run_docker_container(
         - SPEED_REPO_BRANCH: Branch of the repository.
         - SPEED_KAFKA_ADDRESS: Kafka address (default is kafka:9092).
         - SPEED_NUM_WORKERS: Number of worker instances.
-        - Docker socket volume mounted: Required for Docker commands within the container.
+        - Docker socket volume mounted: Required for Docker commands within the
+          container.
 
     Example:
         output = run_docker_container(
@@ -60,5 +62,7 @@ def run_docker_container(
         img_url,
     ]
 
-    result = subprocess.run(command, check=True, text=True, capture_output=True)
+    result = subprocess.run(  # noqa: S603
+        command, check=True, text=True, capture_output=True
+    )
     return result.stdout.strip()[:12]

@@ -1,5 +1,6 @@
 package edu.cornell.testenv.testcontext;
 
+import org.jspecify.annotations.Nullable;
 import java.io.Serial;
 
 /**
@@ -15,7 +16,7 @@ public class PathIsNotValidException extends RuntimeException {
      * @param message the message of the exception
      * @param backtrace the backtrace of the exception
      */
-    public PathIsNotValidException(String message, Throwable backtrace) {
+    public PathIsNotValidException(String message, @Nullable Throwable backtrace) {
         super(message, backtrace);
     }
 }

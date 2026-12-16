@@ -49,7 +49,7 @@ public class OutputTestExecutionListener implements TestExecutionListener {
     }
 
     private String extractClassName(String uniqueId) {
-        String[] parts = uniqueId.split("/");
+        String[] parts = uniqueId.split("/", 0);
         return parts[1].trim().replace("[class:", "")
             .replace("]", ""); // Assuming the class name is the second part
     }
