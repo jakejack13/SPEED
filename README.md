@@ -24,6 +24,28 @@ cd kubernetes && ./apply.sh
 ```
 from the root directory of the SPEED project. This will bring up all of the services as separate Kubernetes pods. You can then access **first** at port `5001` from the IP address of the machine in the cluser running **first**. Please query the Kubernetes API via `kubectl` to find out the IP address. 
 
+## Development
+Static analysis and formatting are run per project from inside its directory; there is no top-level task runner.
+
+### Java (`leaders`, `workers`)
+```sh
+./gradlew check          # compile (Error Prone + NullAway), Checkstyle, PMD, tests
+```
+
+### Python (`microservices/first`, `microservices/optimizer`)
+These are [uv](https://docs.astral.sh/uv/) projects; `uv run` creates and syncs `.venv` automatically.
+```sh
+uv run ruff check .          # lint (add --fix to apply fixes)
+uv run ruff format .         # format (add --check to only verify)
+uv run pyright               # strict type checking
+```
+
+### Docker
+```sh
+docker compose build --pull  # build all images (this also runs the checks above)
+docker compose down -v       # stop and remove containers and volumes
+```
+
 ## Limitations
 Currently, we only support Java projects with JUnit 5, but we hope to expand these offerings in the future.
 
