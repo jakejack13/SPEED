@@ -1,4 +1,4 @@
-.PHONY: build up down check format check-leaders check-workers check-first check-optimizer format-first format-optimizer docker help gradle python black
+.PHONY: build up down check format check-leaders check-workers check-first check-optimizer format-first format-optimizer docker help gradle python ruff
 
 ### Docker commands
 build: down
@@ -17,10 +17,10 @@ gradle:
 	./gradlew check
 
 python:
-	uv run mypy --strict app.py utils/ && uv run pylint app.py utils/ && uv run black --check app.py utils/
+	uv run ruff check app.py utils/ && uv run ruff format --check app.py utils/ && uv run pyright
 
-black:
-	uv run black app.py utils/
+ruff:
+	uv run ruff check --fix app.py utils/ && uv run ruff format app.py utils/
 
 # Start of real targets
 check: check-leaders check-workers check-first check-optimizer
@@ -40,10 +40,10 @@ check-optimizer:
 	@cd microservices/optimizer && $(MAKE) -f ../../Makefile -s python
 
 format-first:
-	@cd microservices/first && $(MAKE) -f ../../Makefile -s black
+	@cd microservices/first && $(MAKE) -f ../../Makefile -s ruff
 
 format-optimizer:
-	@cd microservices/optimizer && $(MAKE) -f ../../Makefile -s black
+	@cd microservices/optimizer && $(MAKE) -f ../../Makefile -s ruff
 
 define HELP_BODY
 	# DOCKER

@@ -16,11 +16,28 @@ dependencies = [
 
 [dependency-groups]
 dev = [
-    "mypy",
-    "pylint",
-    "black",
+    "ruff",
+    "pyright",
 ]
 
 [tool.uv]
 # Deployable service, not an installable package
 package = false
+
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "PL", "S"]
+# Line length is enforced by the formatter; docstrings may run longer
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+# Package __init__ files re-export via star imports
+"__init__.py" = ["F403"]
+
+[tool.pyright]
+include = ["app.py", "utils"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"

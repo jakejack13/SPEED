@@ -1,7 +1,7 @@
 """Optimizer: the optimization microservice. More information can be found
 in the documentation at `optimizer_api_doc.md`"""
 
-from flask import Flask, jsonify, Response, request, g
+from flask import Flask, Response, g, jsonify, request
 
 from utils import DBManager, optimize
 from utils.partition import PartitionMethod
@@ -41,9 +41,8 @@ def partition_tests() -> tuple[Response, int]:
     return jsonify({"partitions": partitions}), 200
 
 
-# pylint: disable=too-many-return-statements
 @app.route("/update", methods=["POST"])
-def update_times() -> tuple[Response, int]:
+def update_times() -> tuple[Response, int]:  # noqa: PLR0911
     """The `update` endpoint. This endpoint takes in the url and branch
     associated with the repository along with the execution times of each test
     classes of a recent deployment. The optimizer service should add this

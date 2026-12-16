@@ -11,7 +11,7 @@ def even_split(num_workers: int, testclasses: list[str]) -> list[set[str]]:
     :return: A list of approximately evenly split test class name partitions stored as sets
     """
 
-    classes = []
+    classes: list[set[str]] = []
 
     list_size = len(testclasses)
 

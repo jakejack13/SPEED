@@ -3,7 +3,6 @@
 from .partition import PartitionMethod
 
 
-# pylint: disable=unused-argument
 def optimize(
     url: str,
     branch: str,

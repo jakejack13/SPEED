@@ -60,5 +60,7 @@ def run_docker_container(
         img_url,
     ]
 
-    result = subprocess.run(command, check=True, text=True, capture_output=True)
+    result = subprocess.run(  # noqa: S603
+        command, check=True, text=True, capture_output=True
+    )
     return result.stdout.strip()[:12]

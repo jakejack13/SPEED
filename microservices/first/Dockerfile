@@ -20,9 +20,9 @@ COPY pyproject.toml uv.lock ./
 RUN uv sync --frozen --no-install-project
 
 COPY . .
-RUN uv run --frozen mypy --strict app.py utils/ \
- && uv run --frozen pylint app.py utils/ \
- && uv run --frozen black --check app.py utils/
+RUN uv run --frozen ruff check app.py utils/ \
+ && uv run --frozen ruff format --check app.py utils/ \
+ && uv run --frozen pyright
 
 EXPOSE 5001
 
