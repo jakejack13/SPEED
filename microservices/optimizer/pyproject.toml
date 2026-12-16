@@ -1,21 +1,26 @@
-[tool.poetry]
+[project]
 name = "optimizer"
 version = "0.0.1"
 description = "Optimizer microservice for SPEED"
-authors = ["Jacob Kerr <jck268@cornell.edu>", "Mitchell Gray <meg346@cornell.edu>", "Owen Ralbovsky <oxr2@cornell.edu>"]
+authors = [
+    { name = "Jacob Kerr", email = "jck268@cornell.edu" },
+    { name = "Mitchell Gray", email = "meg346@cornell.edu" },
+    { name = "Owen Ralbovsky", email = "oxr2@cornell.edu" },
+]
 readme = "../README.md"
-package-mode = false
+requires-python = ">=3.12"
+dependencies = [
+    "Flask",
+    "pymongo",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.12"
-Flask = "*"
-pymongo = "*"
+[dependency-groups]
+dev = [
+    "mypy",
+    "pylint",
+    "black",
+]
 
-[tool.poetry.group.dev.dependencies]
-mypy = "*"
-pylint = "*"
-black = "*"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[tool.uv]
+# Deployable service, not an installable package
+package = false

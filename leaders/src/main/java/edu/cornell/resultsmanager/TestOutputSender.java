@@ -1,5 +1,7 @@
 package edu.cornell.resultsmanager;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
@@ -11,6 +13,7 @@ import java.nio.charset.StandardCharsets;
  * A utility class for sending test results JSON to a specified URL via HTTP POST.
  */
 @Slf4j
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class TestOutputSender {
 
     /**

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ruleset name="SPEED"
+         xmlns="http://pmd.sourceforge.net/ruleset/2.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://pmd.sourceforge.net/ruleset/2.0.0 https://pmd.sourceforge.io/ruleset_2_0_0.xsd">
+    <description>PMD rules for SPEED</description>
+
+    <!-- PMD's curated starter set; formatting rules are left to Checkstyle -->
+    <rule ref="rulesets/java/quickstart.xml">
+        <!-- SLF4J parameterized logging makes explicit level guards unnecessary -->
+        <exclude name="GuardLogStatement"/>
+        <!-- Would force refactoring of the CloseableSet API and private fields for little gain -->
+        <exclude name="LooseCoupling"/>
+    </rule>
+</ruleset>

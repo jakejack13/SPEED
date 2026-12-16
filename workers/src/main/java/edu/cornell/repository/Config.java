@@ -4,6 +4,7 @@ import lombok.NonNull;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Objects;
 
 /**
  * An object representing the SPEED config file in the repository.
@@ -27,7 +28,8 @@ public class Config {
      * @return the list of commands to build the repository
      */
     public @NonNull List<String> getBuildCommands() {
-        return parser.getConfigMapCategory(ConfigParser.Category.BUILD_COMMANDS);
+        return Objects.requireNonNullElse(
+                parser.getConfigMapCategory(ConfigParser.Category.BUILD_COMMANDS), List.of());
     }
 
     /**
@@ -35,6 +37,7 @@ public class Config {
      * @return the list of paths to find test classes
      */
     public @NonNull List<String> getTestPaths() {
-        return parser.getConfigMapCategory(ConfigParser.Category.TEST_PATHS);
+        return Objects.requireNonNullElse(
+                parser.getConfigMapCategory(ConfigParser.Category.TEST_PATHS), List.of());
     }
 }

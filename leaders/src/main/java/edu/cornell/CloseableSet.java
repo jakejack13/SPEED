@@ -13,6 +13,8 @@ public class CloseableSet<T extends AutoCloseable> extends HashSet<T> implements
     @Serial
     private static final long serialVersionUID = 223344;
 
+    // Every element is closed in the loop below, which PMD cannot see through the generic T
+    @SuppressWarnings("PMD.CloseResource")
     @Override
     public void close() {
         Exception ex = null;

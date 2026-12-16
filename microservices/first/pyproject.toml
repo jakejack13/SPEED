@@ -1,22 +1,27 @@
-[tool.poetry]
+[project]
 name = "first"
 version = "0.0.1"
 description = "First tier microservice for SPEED"
-authors = ["Jacob Kerr <jck268@cornell.edu>", "Mitchell Gray <meg346@cornell.edu>", "Owen Ralbovsky <oxr2@cornell.edu>"]
+authors = [
+    { name = "Jacob Kerr", email = "jck268@cornell.edu" },
+    { name = "Mitchell Gray", email = "meg346@cornell.edu" },
+    { name = "Owen Ralbovsky", email = "oxr2@cornell.edu" },
+]
 readme = "../README.md"
-package-mode = false
+requires-python = ">=3.12"
+dependencies = [
+    "Flask",
+    "psycopg",
+    "psycopg-binary",
+]
 
-[tool.poetry.dependencies]
-python = ">=3.12"
-Flask = "*"
-psycopg = "*"
-psycopg-binary = "*"
+[dependency-groups]
+dev = [
+    "mypy",
+    "pylint",
+    "black",
+]
 
-[tool.poetry.group.dev.dependencies]
-mypy = "*"
-pylint = "*"
-black = "*"
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+[tool.uv]
+# Deployable service, not an installable package
+package = false

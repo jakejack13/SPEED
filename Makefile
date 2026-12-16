@@ -17,10 +17,10 @@ gradle:
 	./gradlew check
 
 python:
-	python3 -m mypy --strict app.py utils/ && python3 -m pylint app.py utils/ && python3 -m black --check app.py utils/
+	uv run mypy --strict app.py utils/ && uv run pylint app.py utils/ && uv run black --check app.py utils/
 
 black:
-	python3 -m black app.py utils/
+	uv run black app.py utils/
 
 # Start of real targets
 check: check-leaders check-workers check-first check-optimizer

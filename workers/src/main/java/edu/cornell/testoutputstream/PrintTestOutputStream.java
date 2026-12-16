@@ -11,12 +11,12 @@ class PrintTestOutputStream implements TestOutputStream {
     /**
      * The output stream.
      */
-    private final PrintStream out = System.out;
+    private static final PrintStream OUT = System.out;
 
     @Override
     public void sendTestResult(@NonNull String testName, @NonNull TestResult result, 
             int elapsedTime) {
-        out.println(testName + " : " + result + " : " + elapsedTime);
+        OUT.println(testName + " : " + result + " : " + elapsedTime);
     }
 
     @Override

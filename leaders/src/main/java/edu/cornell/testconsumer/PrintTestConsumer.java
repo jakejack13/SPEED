@@ -12,7 +12,7 @@ class PrintTestConsumer extends TestConsumer {
     /**
      * The output stream.
      */
-    private final PrintStream out = System.out;
+    private static final PrintStream OUT = System.out;
 
     /**
      * Creates a new PrintTestConsumer for the specified workers.
@@ -25,6 +25,6 @@ class PrintTestConsumer extends TestConsumer {
 
     @Override
     protected void displayTestResult(String testName, TestResult testResult) {
-        out.println(testName + ":" + testResult);
+        OUT.println(testName + ":" + testResult);
     }
 }

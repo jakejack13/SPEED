@@ -1,5 +1,7 @@
 package edu.cornell.status;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -12,6 +14,7 @@ import java.nio.charset.StandardCharsets;
  * A utility class for updating deployment status by sending HTTP POST requests to a specified URL.
  */
 @Slf4j
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class StatusUpdater {
 
     /**

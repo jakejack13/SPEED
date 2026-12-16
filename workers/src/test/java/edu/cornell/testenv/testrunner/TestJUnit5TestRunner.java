@@ -12,12 +12,12 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 /**
  * Tests the JUnit5 test runner.
  */
-public class TestJUnit5TestRunner {
+public final class TestJUnit5TestRunner {
 
     /**
      * A no-operation output stream to send tests to.
      */
-    private static class NoopTestOutputStream implements TestOutputStream {
+    private static final class NoopTestOutputStream implements TestOutputStream {
 
         @Override
         public void close() {
@@ -26,12 +26,12 @@ public class TestJUnit5TestRunner {
 
         @Override
         public void sendTestResult(String testName, TestResult result, int elapsedTime) {
-
+            // Noop
         }
 
         @Override
         public void done() {
-
+            // Noop
         }
     }
 
