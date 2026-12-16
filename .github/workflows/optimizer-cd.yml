@@ -1,7 +1,7 @@
 name: optimizer CD
 on:
   workflow_run:
-    workflows: ["optimizer CI"]
+    workflows: ["docker compose CI"]
     branches: [main]
     types: 
       - completed
